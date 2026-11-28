@@ -847,25 +847,48 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
       background: var(--surface);
     }
 
+    /* Inline Mobile/iPad Charts (HIDDEN on Desktop > 1020px — zero impact on Desktop!) */
+    .mobile-viz-wrap {
+      display: none;
+    }
+
     @media (max-width: 1020px) {
       .scrolly-grid { grid-template-columns: 1fr; gap: 20px; }
-      .scrolly-sticky-wrap {
-        position: -webkit-sticky;
-        position: sticky;
-        top: 80px;
-        z-index: 30;
-        order: -1;
-        margin-bottom: 8px;
+      .scrolly-sticky-wrap { display: none; }
+      .mobile-viz-wrap {
+        display: block;
+        margin-top: 16px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px 10px;
       }
-      .sticky-canvas-card {
-        height: 390px;
-        min-height: 360px;
-        max-height: 440px;
-        padding: 14px 18px 12px;
-        box-shadow: 0 6px 20px rgba(24, 24, 27, 0.08);
+      .mobile-viz-title {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 10px;
+        line-height: 1.35;
       }
-      .sticky-stage { min-height: 230px; }
-      .story-card { min-height: 44vh; opacity: 1; }
+      .mobile-svg-box {
+        position: relative;
+        width: 100%;
+        height: 300px;
+      }
+      .mobile-svg-box.tall {
+        height: 340px;
+      }
+      .mobile-svg-box svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        overflow: visible;
+      }
+      .scrolly-steps { padding-bottom: 24px; gap: 20px; }
+      .story-card { min-height: auto; opacity: 1; border-color: var(--border); padding: 22px 20px; }
       .dash-grid { grid-template-columns: 1fr; }
       .dash-card { height: 380px; }
       .dash-card.span-full { height: 340px; }
@@ -928,6 +951,11 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
             </div>
             <p>ตลอดปี 2568 จังหวัดประจวบคีรีขันธ์ต้อนรับนักท่องเที่ยวต่างชาติเข้าพักรวม <strong>488,510 คน</strong> จาก <strong>251 สัญชาติ</strong> โดยยอดเข้าพักสูงสุดอยู่ในเดือน<strong>มกราคม (66,867 คน)</strong> และ<strong>ธันวาคม (61,704 คน)</strong></p>
             <p>แม้ภาพรวมจะคึกคักมากในฤดูหนาว แต่เมื่อมองรายเดือนจะเห็นความต่างสุดขั้วระหว่างหน้าไฮกับหน้าโลว์ ซึ่งกระทบต่ออัตราการเข้าพักของโรงแรมโดยตรง</p>
+            <div class="mobile-viz-wrap">
+              <div class="mobile-viz-title">ยอดเข้าพักนักท่องเที่ยวต่างชาติรายเดือนตลอดปี 2568 (รวม 488,510 คน)</div>
+              <div class="mobile-svg-box"><svg id="m-svg-0"></svg></div>
+              <div class="chart-source"><span>ที่มา: สำนักงานการท่องเที่ยวและกีฬาจังหวัดประจวบคีรีขันธ์ (data.go.th)</span><span>บทที่ 1 / 4</span></div>
+            </div>
           </article>
 
           <!-- Chapter 2 -->
@@ -940,6 +968,11 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
               <li class="highlight"><strong>เยอรมัน (อันดับ 3 · 40,032 คน):</strong> ลดลงจาก 5,453 คน (ธ.ค.) เหลือ 1,313 คน (มิ.ย.) หรือ <strong>-75.9%</strong></li>
               <li><strong>ผลกระทบต่อโรงแรม:</strong> หากทุ่มงบการตลาดให้กลุ่มยุโรปดั้งเดิมเพียงอย่างเดียว ห้องพักจะว่างสะสมตลอดไตรมาส 2–3</li>
             </ul>
+            <div class="mobile-viz-wrap">
+              <div class="mobile-viz-title">ยอดเข้าพักช่วง Low Season (พ.ค.–ก.ย.) หายไปกว่า 62% เมื่อตลาดยุโรปชะลอตัว</div>
+              <div class="mobile-svg-box tall"><svg id="m-svg-1"></svg></div>
+              <div class="chart-source"><span>ที่มา: สำนักงานการท่องเที่ยวและกีฬาจังหวัดประจวบคีรีขันธ์ (data.go.th)</span><span>บทที่ 2 / 4</span></div>
+            </div>
           </article>
 
           <!-- Chapter 3 -->
@@ -952,6 +985,11 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
               <li class="highlight"><strong>ออสเตรเลีย (25,903 คน):</strong> เข้าพักสม่ำเสมอที่สุดตลอดทั้งปี อยู่ในช่วง <strong>1,798–2,519 คน/เดือน</strong> และทำจุดสูงสุดในเดือน ก.ค. (2,519 คน)</li>
               <li><strong>อเมริกัน (30,352 คน):</strong> ขยับตัวสูงขึ้นเด่นชัดช่วง <strong>มิ.ย.–ก.ค. (2,274–2,860 คน)</strong> ช่วยเติมเต็มยอดจองช่วงกลางปี</li>
             </ul>
+            <div class="mobile-viz-wrap">
+              <div class="mobile-viz-title">จีนพุ่งแซงบริติชช่วง ก.ค.–ส.ค. ขณะที่ออสเตรเลียและอเมริกันเข้าพักสม่ำเสมอตลอดปี</div>
+              <div class="mobile-svg-box"><svg id="m-svg-2"></svg></div>
+              <div class="chart-source"><span>ที่มา: สำนักงานการท่องเที่ยวและกีฬาจังหวัดประจวบคีรีขันธ์ (data.go.th)</span><span>บทที่ 3 / 4</span></div>
+            </div>
           </article>
 
           <!-- Chapter 4 -->
@@ -959,7 +997,25 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
             <div class="chapter-label">04 · ข้อเสนอปรับงบ</div>
             <h2>ลองแบ่งงบการตลาด 40% มาเจาะตลาดรอง เพื่อช่วยพยุงยอดห้องพักไตรมาสหน้า</h2>
             <p>เสนอปรับสัดส่วนงบการตลาดใหม่เป็น <strong>60:40</strong> — คงงบ <strong>60%</strong> รักษาฐานลูกค้า High Season และแบ่ง <strong>40%</strong> มาเจาะตลาด <strong>จีน ออสเตรเลีย และอเมริกัน</strong> ด้วยแพ็กเกจ Family Summer และ Long-Stay Escape</p>
-            <p>ลองเลื่อน <strong>Slider ด้านขวา</strong> เพื่อดูภาพจำลองว่าหากขยับงบไปตลาดรองมากขึ้น จะช่วยพยุงยอดเข้าพักช่วง Low Season ได้แค่ไหน</p>
+            <p>ลองเลื่อน <strong>Slider</strong> เพื่อดูภาพจำลองว่าหากขยับงบไปตลาดรองมากขึ้น จะช่วยพยุงยอดเข้าพักช่วง Low Season ได้แค่ไหน</p>
+
+            <div class="mobile-viz-wrap">
+              <div class="mobile-viz-title">จำลองผลกระทบหากแบ่งงบการตลาดมาเจาะกลุ่มจีน ออสเตรเลีย และอเมริกัน</div>
+              <div class="sim-controls visible" style="margin-bottom:10px;">
+                <div class="sim-top-row">
+                  <span><strong>สัดส่วนโยกงบสู่ตลาดรอง:</strong></span>
+                  <span class="num" style="font-weight:700;color:var(--terracotta);font-size:14px;" id="sim-pct-label-m">40% (แผน 60:40)</span>
+                </div>
+                <input type="range" id="sim-slider-m" class="sim-slider" min="0" max="60" step="5" value="40" />
+                <div class="sim-badges">
+                  <span>ตลาดหลักยุโรป: <strong class="num" id="sim-core-pct-m">60%</strong></span>
+                  <span>จำลองพยุงยอด Low Season: <strong class="num" style="color:var(--terracotta);" id="sim-lift-label-m">+12.0%</strong></span>
+                </div>
+              </div>
+              <div class="mobile-svg-box"><svg id="m-svg-3"></svg></div>
+              <div class="sim-footnote visible">*หมายเหตุ: สัดส่วนงบประมาณ (60:40) เป็นสมมติฐานเชิงกลยุทธ์ขององค์กร ส่วนตัวเลขนักท่องเที่ยวทั้งหมดคำนวณจากข้อมูลจริง</div>
+              <div class="chart-source"><span>ที่มา: สำนักงานการท่องเที่ยวและกีฬาจังหวัดประจวบคีรีขันธ์ (data.go.th)</span><span>บทที่ 4 / 4</span></div>
+            </div>
 
             <div class="approval-box">
               <h3>ข้อเสนอเพื่อพิจารณา: ปรับสัดส่วนงบการตลาดเป็น 60:40</h3>
@@ -1196,7 +1252,7 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
           if (btn.dataset.tab === 'tab-dashboard') {
             setTimeout(updateDashboard, 30);
           } else {
-            setTimeout(() => renderScrollyStep(activeStep), 30);
+            setTimeout(() => { renderScrollyStep(activeStep); renderMobileCharts(); }, 30);
           }
         });
       });
@@ -1224,20 +1280,8 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
         }
       ];
 
-      function renderScrollyStep(step) {
-        activeStep = step;
-        const meta = STEP_META[step];
-        document.getElementById('sticky-kicker').textContent = meta.kicker;
-        document.getElementById('sticky-title').textContent = meta.title;
-        document.getElementById('sticky-step-num').textContent = `บทที่ ${step + 1} / 4`;
-
-        document.getElementById('sim-controls').classList.toggle('visible', step === 3);
-        document.getElementById('sim-footnote').classList.toggle('visible', step === 3);
-
-        document.querySelectorAll('.story-card').forEach((c, i) => c.classList.toggle('is-active', i === step));
-        document.querySelectorAll('.chapter-chip').forEach((c, i) => c.classList.toggle('active', i === step));
-
-        const svgEl = document.getElementById('scrolly-svg');
+      function drawScrollyChart(svgEl, step, prefix = 'desk') {
+        if (!svgEl) return;
         const box = (svgEl.parentElement || svgEl).getBoundingClientRect();
         const W = Math.max(320, Math.round(box.width) || 640);
         const H = Math.max(240, Math.round(box.height) || 400);
@@ -1245,10 +1289,12 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
         svg.selectAll('*').remove();
         svg.attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', '100%').attr('preserveAspectRatio', 'xMidYMid meet');
 
+        const arrTerraId = `arrow-terracotta-${prefix}-${step}`;
+        const arrOceanId = `arrow-ocean-${prefix}-${step}`;
         // Arrowhead marker
         const defs = svg.append('defs');
         defs.append('marker')
-          .attr('id', 'arrow-terracotta')
+          .attr('id', arrTerraId)
           .attr('viewBox', '0 -5 10 10')
           .attr('refX', 8).attr('refY', 0)
           .attr('markerWidth', 6).attr('markerHeight', 6)
@@ -1256,7 +1302,7 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
           .append('path').attr('d', 'M0,-5L10,0L0,5').attr('fill', TERRACOTTA);
 
         defs.append('marker')
-          .attr('id', 'arrow-ocean')
+          .attr('id', arrOceanId)
           .attr('viewBox', '0 -5 10 10')
           .attr('refX', 8).attr('refY', 0)
           .attr('markerWidth', 6).attr('markerHeight', 6)
@@ -1382,7 +1428,7 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
             g.append('path')
               .attr('d', `M ${midX - 24} ${labelY + 8} Q ${mx + 10} ${y(45000)} ${mx + 3} ${my - 10}`)
               .attr('fill', 'none').attr('stroke', TERRACOTTA).attr('stroke-width', 1.8)
-              .attr('marker-end', 'url(#arrow-terracotta)');
+              .attr('marker-end', `url(#${arrTerraId})`);
 
             // Inline sub-panel comparing British (-66.9%) & German (-75.9%) drop
             const subY = ih + 38;
@@ -1476,7 +1522,7 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
           g.append('path')
             .attr('d', `M ${cx} ${annY + 8} Q ${cx - 8} ${y(6050)} ${cx - 1} ${cy - 9}`)
             .attr('fill', 'none').attr('stroke', TERRACOTTA).attr('stroke-width', 1.6)
-            .attr('marker-end', 'url(#arrow-terracotta)');
+            .attr('marker-end', `url(#${arrTerraId})`);
           g.append('text').attr('x', cx).attr('y', annY).attr('text-anchor', 'middle')
             .attr('fill', TERRACOTTA).attr('font-size', 11.5).attr('font-weight', 700)
             .text('จีนพุ่ง ก.ค.–ส.ค. (4,988 / 4,591)');
@@ -1508,6 +1554,12 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
           document.getElementById('sim-pct-label').textContent = `${simShiftPct}% (แผน ${100 - simShiftPct}:${simShiftPct})`;
           document.getElementById('sim-core-pct').textContent = `${100 - simShiftPct}%`;
           document.getElementById('sim-lift-label').textContent = `+${(liftRate * 100).toFixed(1)}%`;
+          const mPct = document.getElementById('sim-pct-label-m');
+          if (mPct) {
+            mPct.textContent = `${simShiftPct}% (แผน ${100 - simShiftPct}:${simShiftPct})`;
+            document.getElementById('sim-core-pct-m').textContent = `${100 - simShiftPct}%`;
+            document.getElementById('sim-lift-label-m').textContent = `+${(liftRate * 100).toFixed(1)}%`;
+          }
 
           const y = d3.scaleLinear().domain([0, 76000]).range([ih, 0]);
           g.append('g').selectAll('line').data(y.ticks(4)).join('line')
@@ -1579,7 +1631,31 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
         }
       }
 
-      // IntersectionObserver for Scrollytelling
+      function renderScrollyStep(step) {
+        activeStep = step;
+        const meta = STEP_META[step];
+        document.getElementById('sticky-kicker').textContent = meta.kicker;
+        document.getElementById('sticky-title').textContent = meta.title;
+        document.getElementById('sticky-step-num').textContent = `บทที่ ${step + 1} / 4`;
+
+        document.getElementById('sim-controls').classList.toggle('visible', step === 3);
+        document.getElementById('sim-footnote').classList.toggle('visible', step === 3);
+
+        document.querySelectorAll('.story-card').forEach((c, i) => c.classList.toggle('is-active', i === step));
+        document.querySelectorAll('.chapter-chip').forEach((c, i) => c.classList.toggle('active', i === step));
+
+        if (window.innerWidth > 1020) {
+          drawScrollyChart(document.getElementById('scrolly-svg'), step, 'desk');
+        }
+      }
+
+      function renderMobileCharts() {
+        if (window.innerWidth <= 1020) {
+          [0, 1, 2, 3].forEach(i => drawScrollyChart(document.getElementById(`m-svg-${i}`), i, 'mob'));
+        }
+      }
+
+      // IntersectionObserver for Scrollytelling (Desktop)
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -1594,17 +1670,29 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
       document.querySelectorAll('.chapter-chip').forEach(chip => {
         chip.addEventListener('click', () => {
           const idx = Number(chip.dataset.jump);
-          document.getElementById(`chapter-${idx}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+          document.getElementById(`chapter-${idx}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
           renderScrollyStep(idx);
         });
       });
 
-      document.getElementById('sim-slider').addEventListener('input', (e) => {
-        simShiftPct = Number(e.target.value);
-        if (activeStep === 3) renderScrollyStep(3);
-      });
+      function onSimSliderChange(val) {
+        simShiftPct = Number(val);
+        document.getElementById('sim-slider').value = simShiftPct;
+        const mSl = document.getElementById('sim-slider-m');
+        if (mSl) mSl.value = simShiftPct;
+        if (window.innerWidth > 1020) {
+          if (activeStep === 3) renderScrollyStep(3);
+        } else {
+          drawScrollyChart(document.getElementById('m-svg-3'), 3, 'mob');
+        }
+      }
+
+      document.getElementById('sim-slider').addEventListener('input', (e) => onSimSliderChange(e.target.value));
+      const mSliderEl = document.getElementById('sim-slider-m');
+      if (mSliderEl) mSliderEl.addEventListener('input', (e) => onSimSliderChange(e.target.value));
 
       renderScrollyStep(0);
+      renderMobileCharts();
 
       // ================= TAB 2: EXECUTIVE DASHBOARD (D3.JS) =================
       const seasonSelect = document.getElementById('filter-season');
@@ -1967,8 +2055,12 @@ window.TOURISM_DATA = [{"year":"2568","month":"มกราคม","monthIdx":0,
         lastViewportW = window.innerWidth;
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
-          if (document.getElementById('tab-scrolly').classList.contains('active')) renderScrollyStep(activeStep);
-          else updateDashboard();
+          if (document.getElementById('tab-scrolly').classList.contains('active')) {
+            renderScrollyStep(activeStep);
+            renderMobileCharts();
+          } else {
+            updateDashboard();
+          }
         }, 160);
       });
     })();
